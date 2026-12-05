@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1614">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="MyPhysio">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>MyPhysio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./" id="brand">MyPhysio</a>
+    <span class="badge" id="simBadge" hidden>Simulated patient</span>
+    <label class="toggle"><input type="checkbox" id="liveToggle" checked> Live corrections</label>
+    <label class="toggle"><input type="checkbox" id="voiceToggle" checked> Voice</label>
+  </header>
+
+  <!-- Home -->
+  <main id="home">
+    <section class="intro">
+      <h1>Your exercises, watched and counted.</h1>
+      <p>Prop your laptop or phone where the camera can see you. MyPhysio tracks your joints, counts each good repetition, and tells you when your form slips. Video is analysed on this device and never leaves it.</p>
+    </section>
+    <section>
+      <h2>Choose a session</h2>
+      <div class="cards" id="routines"></div>
+    </section>
+    <section class="notice">
+      <strong>This is an exercise coach, not a clinician.</strong>
+      It cannot examine you or diagnose anything. If you have an injury, recent surgery, numbness, or pain that is sharp or getting worse, get assessed by a physiotherapist or doctor before using it, and stop any movement that hurts.
+    </section>
+    <section class="install" id="installTip" hidden>
+      <strong>Install on this iPhone:</strong> tap the Share button in Safari, then <em>Add to Home Screen</em>. MyPhysio then opens full-screen like an app.
+    </section>
+    <section id="historyBox" hidden>
+      <h2>Recent sessions</h2>
+      <ul class="history" id="history"></ul>
+    </section>
+  </main>
+
+  <!-- Session -->
+  <main id="session" hidden>
+    <div class="stage" id="stage">
+      <video id="video" playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <figure class="demo" id="demo" hidden>
+        <canvas id="demoCanvas"></canvas>
+        <figcaption><small>How to do it</small><span id="demoCap"></span></figcaption>
+      </figure>
+      <div class="stage-msg" id="stageMsg" hidden></div>
+      <div class="hold-ring" id="holdRing" hidden></div>
+    </div>
+
+    <aside class="panel">
+      <div class="progress-line" id="routineProgress"></div>
+      <h2 id="exName"></h2>
+      <p class="meta" id="exMeta"></p>
+
+      <div id="setupBox" class="box">
+        <p class="camera-tip" id="exCamera"></p>
+        <ol id="exHow"></ol>
+        <p class="status" id="setupStatus"></p>
+      </div>
+
+      <div id="activeBox" class="box" hidden>
+        <div class="count"><span id="repCount">0</span><small>/ <span id="repTarget">0</span></small></div>
+        <div class="bar"><div class="bar-fill" id="barFill"></div><div class="bar-target"></div></div>
+        <p class="range" id="rangeText"></p>
+        <p class="cue" id="cue" aria-live="polite"></p>
+      </div>
+
+      <div id="restBox" class="box" hidden>
+        <p class="big" id="restTitle"></p>
+        <p class="status">Next set starts in <strong id="restSecs"></strong> s</p>
+        <button class="btn" id="restSkip">Start now</button>
+      </div>
+
+      <div id="painBox" class="box" hidden>
+        <p class="big">Exercise done.</p>
+        <button class="btn" id="feedbackBtn" aria-expanded="false">How did I do?</button>
+        <div class="feedback" id="feedback" hidden></div>
+        <p class="status feel">How did that feel?</p>
+        <div class="pain">
+          <button class="btn" data-pain="none">No pain</button>
+          <button class="btn" data-pain="mild">Mild ache</button>
+          <button class="btn warn" data-pain="sharp">Sharp or worsening</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn ghost" id="demoBtn">Hide demo</button>
+        <button class="btn ghost" id="skipBtn">Skip exercise</button>
+        <button class="btn ghost" id="endBtn">End session</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Summary -->
+  <main id="summary" hidden>
+    <h1 id="sumTitle"></h1>
+    <p class="notice" id="sumNotice" hidden></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Exercise</th><th>Good reps</th><th>Typical range</th><th>Form notes</th><th>Felt</th></tr></thead>
+        <tbody id="sumRows"></tbody>
+      </table>
+    </div>
+    <button class="btn primary" id="homeBtn">Done</button>
+  </main>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

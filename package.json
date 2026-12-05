@@ -1,0 +1,17 @@
+{
+  "name": "myphysio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A home exercise coach that watches you through the webcam, counts reps and corrects form.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "setup": "npm install && node scripts/vendor.js && node scripts/fetch-model.js",
+    "build": "node scripts/build.js",
+    "deploy": "sh scripts/deploy.sh"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "1.3.0"
+  }
+}
